@@ -1,0 +1,111 @@
+{
+  "entities": {
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "A single blog post publication",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "excerpt": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorAvatar": { "type": "string" },
+        "category": { "type": "string" },
+        "tags": { "type": "array" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "likesCount": { "type": "integer" },
+        "likedBy": { "type": "array" },
+        "bookmarkedBy": { "type": "array" },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "readTime": { "type": "integer" },
+        "viewsCount": { "type": "integer" }
+      },
+      "required": ["title", "content", "authorId", "status"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "A user comment response to a blog post",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "content": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorAvatar": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "isFlagged": { "type": "boolean" }
+      },
+      "required": ["postId", "content", "authorId"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "An in-app notification alert for a user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string", "enum": ["comment", "like", "publish", "welcome", "system"] },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "link": { "type": "string" }
+      },
+      "required": ["userId", "title", "message", "type", "isRead", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "A user's public and metadata profile info",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "bio": { "type": "string" },
+        "website": { "type": "string" },
+        "twitter": { "type": "string" },
+        "linkedin": { "type": "string" },
+        "github": { "type": "string" },
+        "joinedDate": { "type": "string" },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "role": { "type": "string", "enum": ["user", "admin"] }
+      },
+      "required": ["uid", "displayName"]
+    },
+    "Follow": {
+      "title": "Follow",
+      "description": "A user following relationship record",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string" },
+        "followingId": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["followerId", "followingId"]
+    }
+  },
+  "firestore": {
+    "posts/{postId}": {
+      "schema": "BlogPost",
+      "description": "Collection of all published blog posts and drafts"
+    },
+    "comments/{commentId}": {
+      "schema": "Comment",
+      "description": "User responses on published blog posts"
+    },
+    "notifications/{notificationId}": {
+      "schema": "AppNotification",
+      "description": "In-app notifications for likes, comments, and other activities"
+    },
+    "profiles/{userId}": {
+      "schema": "UserProfile",
+      "description": "Public profile metadata for registered writers"
+    },
+    "follows/{followId}": {
+      "schema": "Follow",
+      "description": "Uniquely keyed follows index tracker"
+    }
+  }
+}

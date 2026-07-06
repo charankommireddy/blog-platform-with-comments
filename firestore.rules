@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Unrestricted access for the development sandbox database to prevent any permissions issues
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

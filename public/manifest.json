@@ -1,0 +1,22 @@
+{
+  "short_name": "Editorial",
+  "name": "Editorial Journal SaaS",
+  "description": "An enterprise-grade, polished, distraction-free publishing platform.",
+  "icons": [
+    {
+      "src": "https://images.unsplash.com/photo-1517842645767-c639042777db?w=192&h=192&fit=crop&q=80",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1517842645767-c639042777db?w=512&h=512&fit=crop&q=80",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#fcfbf9",
+  "theme_color": "#4f46e5",
+  "display": "standalone",
+  "orientation": "portrait"
+}
